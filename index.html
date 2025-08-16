@@ -1,0 +1,863 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>:root {
+    --bg-grad-1: #ffaf7b; 
+    --bg-grad-2: #d76d77; 
+    --container-bg: #fff8e1;
+    --primary-text: #6a3805; 
+    --header-color: #e65100; 
+    --accent-color: #ffc107;
+    --font-heading: 'Yatra One', cursive; 
+    --font-body: 'Lohit Devanagari', sans-serif;
+}
+
+body {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    margin: 0;
+    background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+    font-family: var(--font-body); 
+    color: var(--primary-text); 
+    overflow: hidden;
+}
+
+body.theme-diwali {
+    --bg-grad-1: #2c3e50; 
+    --bg-grad-2: #000000; 
+    --container-bg: #4a2c2a;
+    --primary-text: #fff; 
+    --header-color: #ffd700; 
+    --accent-color: #ff9800;
+}
+
+.container {
+    background: var(--container-bg); 
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3), 0 0 40px rgba(255,215,0,0.3) inset;
+    width: 95%; 
+    max-width: 420px; 
+    text-align: center; 
+    border: 3px solid var(--header-color);
+    position: relative; 
+    z-index: 10; 
+    animation: fadeIn 1.5s ease-out;
+    padding-top: 50px; 
+    max-height: 90vh; 
+    overflow-y: auto;
+}
+
+.container::-webkit-scrollbar { width: 6px; }
+.container::-webkit-scrollbar-track { background: transparent; }
+.container::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 3px; }
+
+.sender-intro {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    background: var(--header-color);
+    color: white; 
+    padding: 12px; 
+    border-radius: 17px 17px 0 0; 
+    font-size: 1.3em; 
+    z-index: 20;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.sender-intro p { margin: 0; }
+
+.temple-header { 
+    position: relative; 
+    margin-top: -40px; 
+    margin-bottom: 30px; 
+    height: 80px; 
+}
+
+.dome { 
+    width: 120px; 
+    height: 60px; 
+    background: var(--header-color); 
+    border-radius: 60px 60px 0 0; 
+    margin: 0 auto; 
+    border: 3px solid var(--accent-color); 
+    position: relative; 
+    top: 10px; 
+}
+
+.dome::before { 
+    content: ''; 
+    position: absolute; 
+    top: -15px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 10px; 
+    height: 15px; 
+    background: var(--accent-color); 
+    border-radius: 5px 5px 0 0; 
+}
+
+.header-base { 
+    width: 160px; 
+    height: 15px; 
+    background: var(--header-color); 
+    border: 3px solid var(--accent-color); 
+    border-radius: 5px; 
+    margin: 0 auto; 
+    position: relative; 
+    top: 0px; 
+}
+
+.flag { 
+    width: 0; 
+    height: 0; 
+    border-top: 15px solid transparent; 
+    border-bottom: 15px solid transparent; 
+    border-left: 25px solid #ff4500; 
+    position: absolute; 
+    top: -20px; 
+    left: 50%; 
+    transform-origin: left; 
+    animation: flagWaving 2s infinite ease-in-out; 
+}
+
+@keyframes flagWaving { 
+    50% { transform: rotateZ(10deg); } 
+}
+
+.content h1 { 
+    font-family: var(--font-heading); 
+    color: var(--header-color); 
+    font-size: 2.2em; 
+    margin: 20px 0 10px; 
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2); 
+}
+
+.content p { 
+    font-size: 1.1em; 
+    line-height: 1.6; 
+    padding: 0 15px; 
+}
+
+#animation-container { 
+    height: 150px; 
+    position: relative; 
+    margin: 20px 0; 
+    overflow: hidden; 
+}
+
+.footer-section { 
+    padding: 20px 0; 
+}
+
+.upcoming-festivals { 
+    margin: 20px; 
+    padding: 15px; 
+    background: rgba(0,0,0,0.04); 
+    border-radius: 8px; 
+    border: 1px solid var(--accent-color); 
+}
+
+.upcoming-festivals h4 { 
+    margin: 0 0 10px 0; 
+    color: var(--header-color); 
+    font-family: var(--font-heading); 
+    font-size: 1.3em; 
+}
+
+#upcoming-list { 
+    list-style: none; 
+    padding: 0; 
+    margin: 0; 
+    max-height: 120px; 
+    overflow-y: auto; 
+    text-align: left; 
+}
+
+#upcoming-list li { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 8px 5px; 
+    border-bottom: 1px solid rgba(0,0,0,0.08); 
+}
+
+#upcoming-list li:last-child { 
+    border-bottom: none; 
+}
+
+#upcoming-list .date { 
+    font-weight: bold; 
+    background-color: rgba(255, 255, 255, 0.5); 
+    padding: 2px 6px; 
+    border-radius: 4px; 
+}
+
+.share-on-scroll { 
+    padding: 20px; 
+    margin-top: 20px; 
+    border-top: 2px dashed var(--accent-color); 
+    opacity: 0; 
+    transform: translateY(20px); 
+    animation: reveal-on-scroll linear forwards; 
+    animation-timeline: view(); 
+    animation-range-start: entry 10%; 
+    animation-range-end: entry 40%; 
+}
+
+@keyframes reveal-on-scroll { 
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    } 
+}
+
+.share-on-scroll h3 { 
+    font-family: var(--font-heading); 
+    font-size: 1.5em; 
+    color: var(--header-color); 
+    margin-top: 0; 
+}
+
+input[type="text"] { 
+    width: calc(100% - 24px); 
+    padding: 12px; 
+    border-radius: 8px; 
+    border: 2px solid var(--accent-color); 
+    margin-bottom: 10px; 
+    font-family: var(--font-body); 
+    font-size: 1em; 
+}
+
+.button-group { 
+    display: flex; 
+    gap: 10px; 
+}
+
+button { 
+    flex: 1; 
+    background-color: var(--header-color); 
+    color: white; 
+    padding: 12px; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 1em; 
+    font-family: var(--font-heading); 
+    transition: all 0.3s ease; 
+    border-bottom: 4px solid #b33e00; 
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#share-button-whatsapp { 
+    background-color: #25D366; 
+    border-bottom-color: #128C7E; 
+}
+
+/* नए एनिमेशन स्टाइल्स */
+.om-symbol {
+    position: absolute;
+    font-size: 8em;
+    color: gold;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00;
+    animation: om-glow 2s infinite alternate;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+@keyframes om-glow {
+    from { text-shadow: 0 0 5px #ffd700; }
+    to { text-shadow: 0 0 20px #ff8c00, 0 0 30px #ff4500; }
+}
+
+.firecracker {
+    position: absolute;
+    width: 5px;
+    height: 20px;
+    background: linear-gradient(to top, #ff4500, #ff8c00);
+    bottom: 0;
+    animation: launch 1s ease-out forwards;
+}
+
+.explosion {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    animation: explode 0.5s ease-out forwards 1s;
+}
+
+@keyframes launch {
+    to { transform: translateY(-100px); }
+}
+
+@keyframes explode {
+    to { 
+        width: 80px;
+        height: 80px;
+        box-shadow: 0 0 20px 10px rgba(255, 200, 0, 0.7);
+        opacity: 0;
+    }
+}
+
+.flower {
+    position: absolute;
+    font-size: 1.5em;
+    animation: flower-fall 8s linear infinite;
+    opacity: 0.8;
+    z-index: 2;
+}
+
+@keyframes flower-fall {
+    to { transform: translateY(150px) rotate(360deg); }
+}
+
+.diya { 
+    width: 25px; 
+    height: 12px; 
+    background: var(--accent-color); 
+    border-radius: 50%; 
+    position: absolute; 
+    bottom: 0; 
+    box-shadow: 0 0 15px var(--accent-color); 
+    z-index: 3;
+}
+
+.diya::before { 
+    content: ''; 
+    position: absolute; 
+    top: -14px; 
+    left: 9px; 
+    width: 7px; 
+    height: 20px; 
+    background: #ffeb3b; 
+    border-radius: 50% 50% 10% 10%; 
+    transform-origin: bottom; 
+    animation: realistic-flame 1.2s infinite ease-in-out; 
+    box-shadow: 0 0 10px #fff, 0 0 20px #ffeb3b, 0 0 30px #ff9800; 
+}
+
+@keyframes realistic-flame { 
+    50% { transform: scaleY(1.1) skewX(5deg); } 
+    75% { transform: scaleY(0.9) skewX(-5deg); } 
+}
+
+.holi-burst { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+}
+
+.holi-particle { 
+    width: 8px; 
+    height: 8px; 
+    border-radius: 50%; 
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    animation: explode 0.8s ease-out forwards; 
+}
+
+.bow { 
+    width: 100px; 
+    height: 100px; 
+    border: 4px solid #8B4513; 
+    border-radius: 50%; 
+    position: absolute; 
+    top: 10px; 
+    left: 20px; 
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); 
+    animation: draw-bow 3s infinite ease-in-out; 
+}
+
+.bow-string { 
+    width: 1px; 
+    height: 100px; 
+    background: #eee; 
+    position: absolute; 
+    top: 10px; 
+    left: 70px; 
+    animation: draw-string 3s infinite ease-in-out; 
+}
+
+.arrow { 
+    width: 80px; 
+    height: 2px; 
+    background: #ffd700; 
+    position: absolute; 
+    top: 60px; 
+    left: 0px; 
+    transform: rotate(-10deg); 
+    animation: shoot-arrow 3s infinite ease-in-out; 
+}
+
+.arrow::before { 
+    content: ''; 
+    position: absolute; 
+    right: -1px; 
+    top: -4px; 
+    width: 0; 
+    height: 0; 
+    border-top: 5px solid transparent; 
+    border-bottom: 5px solid transparent; 
+    border-left: 10px solid #ffd700; 
+}
+
+.rakhi { 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    background: radial-gradient(circle, #ff4500, #ff8c00); 
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%) scale(0); 
+    animation: grow-rakhi 1.5s forwards 0.5s; 
+}
+
+.rakhi-thread { 
+    height: 2px; 
+    background: linear-gradient(90deg, #ffdd00, #ff4500, #ffdd00); 
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%) scaleX(0); 
+    animation: extend-thread 1s forwards 1.5s; 
+}
+
+.rakhi-thread.left { 
+    left: 50%; 
+    transform-origin: right; 
+    width: 150px; 
+}
+
+.rakhi-thread.right { 
+    right: 50%; 
+    transform-origin: left; 
+    width: 150px; 
+}
+
+.kite { 
+    width: 0; 
+    height: 0; 
+    border-style: solid; 
+    border-width: 0 30px 40px 30px; 
+    border-color: transparent transparent #007bff transparent; 
+    position: absolute; 
+    top: 20%; 
+    left: 30%; 
+    animation: fly-kite 5s infinite ease-in-out; 
+}
+
+.kite::after { 
+    content: ''; 
+    position: absolute; 
+    top: 40px; 
+    left: -2.5px; 
+    width: 5px; 
+    height: 30px; 
+    background: #dc3545; 
+}
+
+.modak { 
+    width: 40px; 
+    height: 30px; 
+    background: #fff8e1; 
+    border-radius: 50% 50% 0 0; 
+    position: absolute; 
+    left: 50%; 
+    top: 50%; 
+    transform: translate(-50%, -50%) scale(0); 
+    animation: appear-modak 2s forwards; 
+}
+
+.modak::before { 
+    content: ''; 
+    position: absolute; 
+    top: -5px; 
+    left: 15px; 
+    width: 10px; 
+    height: 5px; 
+    background: #ffc107; 
+    border-radius: 50% 50% 0 0; 
+}
+
+@keyframes draw-bow { 
+    40% { transform: scaleX(0.9); } 
+}
+
+@keyframes draw-string { 
+    40% { transform: translateX(-40px); } 
+}
+
+@keyframes shoot-arrow { 
+    0%, 30% { left: 0px; opacity: 1; } 
+    50% { left: 150%; opacity: 0; } 
+    100% { left: 150%; opacity: 0; } 
+}
+
+@keyframes grow-rakhi { 
+    to { transform: translate(-50%, -50%) scale(1); } 
+}
+
+@keyframes extend-thread { 
+    to { transform: translateY(-50%) scaleX(1); } 
+}
+
+@keyframes fly-kite { 
+    0%, 100% { transform: rotate(-10deg) translate(0, 0); } 
+    50% { transform: rotate(10deg) translate(20px, -10px); } 
+}
+
+@keyframes appear-modak { 
+    to { transform: translate(-50%, -50%) scale(1.5); } 
+}
+
+#background-animation { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    pointer-events: none; 
+    z-index: 1; 
+}
+
+.sparkle { 
+    position: absolute; 
+    width: 3px; 
+    height: 3px; 
+    background: white; 
+    border-radius: 50%; 
+    animation: sparkle-glow 3s infinite; 
+    opacity: 0; 
+}
+
+@keyframes sparkle-glow { 
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2); 
+    } 
+}
+
+@keyframes fadeIn { 
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    } 
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    } 
+}</style></head><body><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिव्य शुभकामनाएँ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lohit+Devanagari&family=Yatra+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="background-animation"></div>
+
+    <div class="container" id="main-container">
+        <!-- प्रेषक का नाम सबसे ऊपर -->
+        <div class="sender-intro">
+            <p>यह दिव्य संदेश <strong id="from-name"></strong> की ओर से है</p>
+        </div>
+
+        <header class="temple-header">
+            <div class="flag"></div>
+            <div class="dome"></div>
+            <div class="header-base"></div>
+        </header>
+
+        <main class="content">
+            <div id="animation-container"></div>
+            <h1 id="festival-greeting"></h1>
+            <p id="greeting-message"></p>
+        </main>
+
+        <footer class="footer-section">
+            <div class="upcoming-festivals">
+                <h4>आगामी त्योहार</h4>
+                <ul id="upcoming-list"></ul>
+            </div>
+            
+            <!-- स्क्रॉल करने पर दिखने वाला शेयर सेक्शन -->
+            <div class="share-on-scroll">
+                <h3>इस संदेश को आगे बढ़ाएं</h3>
+                <input type="text" id="your-name" placeholder="अपना नाम यहाँ लिखें" required>
+                <div class="button-group">
+                    <button id="share-button-whatsapp">व्हाट्सएप पर भेजें</button>
+                    <button id="copy-link-button">लिंक कॉपी करें</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '5bbfc92548e5c651fa5ddf12b33d06ec',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/5bbfc92548e5c651fa5ddf12b33d06ec/invoke.js"></script><script>const festivalData = {
+    2025: {
+        '08-16': { name: 'कृष्ण जन्माष्टमी', message: 'नन्द के आनंद भयो, जय कन्हैया लाल की! श्री कृष्ण जन्मोत्सव की बधाई।', animation: createJanmashtamiAnimation },
+        '08-27': { name: 'गणेश चतुर्थी', message: 'गणपति बप्पा मोरया! विघ्नहर्ता आपके सभी दुखों को दूर करें।', animation: createGaneshAnimation },
+        '09-04': { name: 'ओणम', message: 'ओणम के इस शुभ अवसर पर आपके जीवन में खुशहाली और समृद्धि आए।', animation: createFlowerFallAnimation },
+        '09-22': { name: 'नवरात्रि प्रारंभ', message: 'या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥', animation: createFlowerFallAnimation },
+        '10-02': { name: 'दशहरा', message: 'विजयादशमी का यह पर्व असत्य पर सत्य की विजय का प्रतीक है। जय श्री राम!', animation: createDussehraAnimation },
+        '10-09': { name: 'करवा चौथ', message: 'करवा चौथ का यह पावन व्रत आपके जीवन में सौभाग्य और प्रेम लाए।', animation: createFlowerFallAnimation },
+        '10-18': { name: 'धनतेरस', message: 'माँ लक्ष्मी की कृपा आप पर सदैव बनी रहे। धनतेरस की हार्दिक शुभकामनाएं।', animation: createDiwaliAnimation },
+        '10-21': { name: 'दिवाली', message: 'दीपों का यह त्योहार आपके जीवन को प्रकाश और आनंद से रोशन करे।', animation: createDiwaliAnimation, theme: 'theme-diwali' },
+        '10-23': { name: 'भाई दूज', message: 'भाई-बहन के अटूट प्रेम और विश्वास के पर्व, भाई दूज की शुभकामनाएं।', animation: createFlowerFallAnimation },
+        '10-27': { name: 'छठ पूजा', message: 'सूर्य देव और छठी मैया आपकी सभी मनोकामनाएं पूरी करें।', animation: createFlowerFallAnimation }
+    },
+    2026: {
+        '01-14': { name: 'मकर संक्रांति', message: 'पतंगों का यह पर्व आपके जीवन को नई ऊंचाइयों और खुशियों से भर दे।', animation: createKiteAnimation },
+        '03-04': { name: 'होली', message: 'रंगों का यह त्योहार आपके जीवन को खुशियों के हर रंग से भर दे।', animation: createHoliAnimation },
+        '03-26': { name: 'राम नवमी', message: 'मर्यादा पुरुषोत्तम भगवान श्री राम आपके जीवन में सुख-शांति लाएं।', animation: createFlowerFallAnimation },
+        '08-28': { name: 'रक्षा बंधन', message: 'भाई-बहन के पवित्र प्रेम का यह पर्व आपके बंधन को और भी मजबूत करे।', animation: createRakhiAnimation },
+        '09-04': { name: 'जन्माष्टमी', message: 'नन्द के आनंद भयो, जय कन्हैया लाल की! श्री कृष्ण जन्मोत्सव की बधाई।', animation: createJanmashtamiAnimation },
+        '09-14': { name: 'गणेश चतुर्थी', message: 'गणपति बप्पा मोरया! विघ्नहर्ता आपके सभी दुखों को दूर करें।', animation: createGaneshAnimation },
+        '10-20': { name: 'दशहरा', message: 'विजयादशमी का यह पर्व असत्य पर सत्य की विजय का प्रतीक है। जय श्री राम!', animation: createDussehraAnimation },
+        '11-08': { name: 'दिवाली', message: 'दीपों का यह त्योहार आपके जीवन को प्रकाश और आनंद से रोशन करे।', animation: createDiwaliAnimation, theme: 'theme-diwali' },
+        '11-11': { name: 'भाई दूज', message: 'भाई-बहन के अटूट प्रेम और विश्वास के पर्व, भाई दूज की शुभकामनाएं।', animation: createFlowerFallAnimation }
+    },
+    2027: {
+        '01-15': { name: 'मकर संक्रांति', message: 'पतंगों का यह पर्व आपके जीवन को नई ऊंचाइयों और खुशियों से भर दे।', animation: createKiteAnimation },
+        '03-22': { name: 'होली', message: 'रंगों का यह त्योहार आपके जीवन को खुशियों के हर रंग से भर दे।', animation: createHoliAnimation },
+        '04-15': { name: 'राम नवमी', message: 'मर्यादा पुरुषोत्तम भगवान श्री राम आपके जीवन में सुख-शांति लाएं।', animation: createFlowerFallAnimation },
+        '08-17': { name: 'रक्षा बंधन', message: 'भाई-बहन के पवित्र प्रेम का यह पर्व आपके बंधन को और भी मजबूत करे।', animation: createRakhiAnimation },
+        '08-25': { name: 'जन्माष्टमी', message: 'नन्द के आनंद भयो, जय कन्हैया लाल की! श्री कृष्ण जन्मोत्सव की बधाई।', animation: createJanmashtamiAnimation },
+        '09-04': { name: 'गणेश चतुर्थी', message: 'गणपति बप्पा मोरया! विघ्नहर्ता आपके सभी दुखों को दूर करें।', animation: createGaneshAnimation },
+        '10-09': { name: 'दशहरा', message: 'विजयादशमी का यह पर्व असत्य पर सत्य की विजय का प्रतीक है। जय श्री राम!', animation: createDussehraAnimation },
+        '10-29': { name: 'दिवाली', message: 'दीपों का यह त्योहार आपके जीवन को प्रकाश और आनंद से रोशन करे।', animation: createDiwaliAnimation, theme: 'theme-diwali' },
+        '10-31': { name: 'भाई दूज', message: 'भाई-बहन के अटूट प्रेम और विश्वास के पर्व, भाई दूज की शुभकामनाएं।', animation: createFlowerFallAnimation },
+        '11-04': { name: 'छठ पूजा', message: 'सूर्य देव और छठी मैया आपकी सभी मनोकामनाएं पूरी करें।', animation: createFlowerFallAnimation }
+    }
+};
+
+const animationContainer = document.getElementById('animation-container');
+
+function initialize() {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const festivals = festivalData[currentYear];
+    
+    if (!festivals) {
+        renderGreeting('डेटा अपडेट आवश्यक है', `इस ऐप में ${currentYear} के त्योहारों की जानकारी उपलब्ध नहीं है।`, createFlowerFallAnimation);
+        document.getElementById('upcoming-list').innerHTML = '<li>जानकारी उपलब्ध नहीं है।</li>';
+        return;
+    }
+    
+    setupBackgroundAnimation();
+    const urlParams = new URLSearchParams(window.location.search);
+    displayGreeting(today, festivals);
+    populateUpcomingFestivalsList(today, festivals);
+    setupShareButtons();
+    displaySenderInfo(urlParams);
+}
+
+function displayGreeting(today, festivals) {
+    const todayDateStr = `${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    const currentFestival = festivals[todayDateStr];
+    
+    if (currentFestival) {
+        renderGreeting(`!! ${currentFestival.name} की हार्दिक शुभकामनाएं !!`, currentFestival.message, currentFestival.animation, currentFestival.theme);
+    } else {
+        const upcoming = findUpcomingFestivals(today, festivals);
+        if (upcoming.length > 0) {
+            renderGreeting(`!! जल्द आ रहा है ${upcoming[0].name} !!`, `तैयार हो जाइए इस दिव्य त्योहार के आगमन के लिए।`, upcoming[0].animation, upcoming[0].theme);
+        } else {
+            renderGreeting('!! शुभ दिन !!', 'यह दिन आपके लिए मंगलमय और आनंदमय हो।', createFlowerFallAnimation);
+        }
+    }
+}
+
+function findUpcomingFestivals(today, festivals) {
+    const todayVal = (today.getMonth() + 1) * 100 + today.getDate();
+    return Object.keys(festivals)
+        .map(dateStr => ({ date: dateStr, ...festivals[dateStr] }))
+        .filter(f => { 
+            const [m, d] = f.date.split('-').map(Number); 
+            return m * 100 + d >= todayVal; 
+        })
+        .sort((a, b) => { 
+            const [m1, d1] = a.date.split('-').map(Number); 
+            const [m2, d2] = b.date.split('-').map(Number); 
+            return (m1 * 100 + d1) - (m2 * 100 + d2); 
+        });
+}
+
+function populateUpcomingFestivalsList(today, festivals) {
+    const listElement = document.getElementById('upcoming-list');
+    const upcoming = findUpcomingFestivals(today, festivals);
+    
+    listElement.innerHTML = upcoming.length === 0 
+        ? '<li>इस वर्ष के सभी मुख्य त्योहार संपन्न हुए।</li>' 
+        : upcoming.map(f => {
+            const [m, d] = f.date.split('-').map(Number);
+            const date = new Date(today.getFullYear(), m - 1, d).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long' });
+            return `<li><span>${f.name}</span> <span class="date">${date}</span></li>`;
+        }).join('');
+}
+
+function renderGreeting(title, message, animationFunc, theme = '') {
+    document.body.className = theme;
+    document.getElementById('festival-greeting').textContent = title;
+    document.getElementById('greeting-message').textContent = message;
+    if (animationFunc) animationFunc();
+}
+
+function displaySenderInfo(urlParams) {
+    const senderName = urlParams.get('name') || 'आपके प्रियजन';
+    document.getElementById('from-name').textContent = senderName;
+}
+
+function setupShareButtons() {
+    document.getElementById('share-button-whatsapp').addEventListener('click', () => share('whatsapp'));
+    document.getElementById('copy-link-button').addEventListener('click', () => share('copy'));
+}
+
+function share(method) {
+    const yourName = document.getElementById('your-name').value;
+    if (!yourName) { alert('कृपया अपना नाम दर्ज करें।'); return; }
+    
+    const newUrl = `${window.location.href.split('?')[0]}?name=${encodeURIComponent(yourName)}`;
+    
+    if (method === 'copy') {
+        navigator.clipboard.writeText(newUrl).then(() => {
+            const btn = document.getElementById('copy-link-button');
+            btn.textContent = 'कॉपी हो गया!';
+            setTimeout(() => { btn.textContent = 'लिंक कॉपी करें'; }, 2000);
+        });
+    } else if (method === 'whatsapp') {
+        const festivalName = document.getElementById('festival-greeting').textContent.replace(/!!/g, '').trim();
+        const whatsappMessage = `*${yourName}* की ओर से आपको *${festivalName}*। 🙏%0A%0Aयह दिव्य शुभकामना संदेश देखने के लिए क्लिक करें:%0A${newUrl}`;
+        window.open(`https://api.whatsapp.com/send?text=${whatsappMessage}`, '_blank');
+    }
+}
+
+function setupBackgroundAnimation() {
+    const container = document.getElementById('background-animation');
+    let sparks = '';
+    for (let i = 0; i < 50; i++) {
+        sparks += `<div class="sparkle" style="left:${Math.random()*100}%; top:${Math.random()*100}%; animation-delay:${Math.random()*3}s; animation-duration:${2+Math.random()*2}s;"></div>`;
+    }
+    container.innerHTML = sparks;
+}
+
+function createDiwaliAnimation() {
+    let fireworks = '';
+    for(let i=0; i<8; i++) {
+        const left = 10 + i*10;
+        fireworks += `
+            <div class="firecracker" style="left:${left}%; animation-delay:${i*0.5}s;">
+                <div class="explosion" style="left:${left}%;"></div>
+            </div>
+        `;
+    }
+    
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        ${fireworks}
+        <div class="diya-container">
+            ${Array(5).fill('').map((_,i) => `<div class="diya" style="left:${10+i*20}%;"></div>`).join('')}
+        </div>
+    `;
+}
+
+function createHoliAnimation() {
+    const colors = ['#e91e63', '#4caf50', '#2196f3', '#ffeb3b', '#9c27b0'];
+    let particles = '';
+    
+    for(let i=0; i<30; i++){
+        const angle = Math.random() * 360;
+        const distance = Math.random() * 80 + 20;
+        const x = Math.cos(angle * Math.PI / 180) * distance;
+        const y = Math.sin(angle * Math.PI / 180) * distance;
+        particles += `<div class="holi-particle" style="background:${colors[i%5]}; --transform-end:translate(${x}px, ${y}px); animation-delay:${Math.random()*0.2}s"></div>`;
+    }
+    
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        <div class="holi-burst">${particles}</div>
+    `;
+}
+
+function createJanmashtamiAnimation() { 
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        <div class="jhula">
+            <div class="jhula-seat"></div>
+            <div class="mor-pankh"></div>
+        </div>
+    `; 
+}
+
+function createDussehraAnimation() { 
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        <div class="bow"></div>
+        <div class="bow-string"></div>
+        <div class="arrow"></div>
+    `; 
+}
+
+function createRakhiAnimation() { 
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        <div class="rakhi-thread left"></div>
+        <div class="rakhi-thread right"></div>
+        <div class="rakhi"></div>
+    `; 
+}
+
+function createKiteAnimation() { 
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        <div class="kite"></div>
+    `; 
+}
+
+function createGaneshAnimation() { 
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        <div class="modak"></div>
+    `; 
+}
+
+function createFlowerFallAnimation() {
+    const flowers = ['🌸', '🌺', '🌻', '🌼', '🌷', '💐'];
+    let petals = '';
+    
+    for(let i=0; i<25; i++) {
+        petals += `
+            <div class="flower" style="
+                left:${Math.random()*100}%;
+                animation-delay:${Math.random()*5}s;
+                color: hsl(${Math.random()*360}, 100%, 50%);
+            ">${flowers[i%6]}</div>
+        `;
+    }
+    
+    animationContainer.innerHTML = `
+        <div class="om-symbol">ॐ</div>
+        ${petals}
+    `;
+}
+
+document.addEventListener('DOMContentLoaded', initialize);</script></body></html>
